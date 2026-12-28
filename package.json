@@ -1,0 +1,5 @@
+{
+  "name": "blue-eva",
+  "private": true,
+  "scripts": { "start": "node backend/server.js" }
+}
