@@ -1,5 +1,15 @@
 {
   "name": "blue-eva",
   "private": true,
-  "scripts": { "start": "node backend/server.js" }
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.27.0"
+  }
 }
