@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
+import { imageUrl } from "../api";
 
 function ProductCard({ product }) {
   return (
     <div className="card">
       <Link to={`/product/${product.id}`} className="img" >
-        <img src={product.image} alt={`${product.name} eau de parfum`}  />
+        <img src={imageUrl(product.image)} alt={`${product.name} eau de parfum`}  />
       </Link>
 
       <div className="info">

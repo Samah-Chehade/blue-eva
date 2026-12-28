@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import hero from "../assets/hero.jpg";
 
-function Home({ products }) {
+function Home({ products, loading }) {
   // useEffect update the browser tab title after the page renders
   useEffect(() => {
     document.title = "Blue Eva | Home";
@@ -11,7 +11,7 @@ function Home({ products }) {
 
   // Show the first four perfumes
   const bestsellers = [];
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < products.length && i < 4; i++) {
     bestsellers.push(products[i]);
   }
 
@@ -35,6 +35,7 @@ function Home({ products }) {
         <div className="head head-end">
           <Link className="btn ghost" to="/collection">View all</Link>
         </div>
+        {loading && <p className="status">Loading perfumes...</p>}
         <div className="grid">
           {bestsellers.map((product) => (
             <ProductCard key={product.id} product={product} />

@@ -543,3 +543,106 @@ section {
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
+
+
+/* ===== Phase 2: login, signup, admin ===== */
+
+/* Logout button in the navigation looks like the links */
+.bar nav .navbtn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.bar nav .navbtn:hover {
+  background: var(--soft);
+}
+
+/* Messages from the backend */
+.error-banner {
+  max-width: 1128px;
+  margin: 16px auto;
+  background: #fde8e8;
+  color: #9b1c1c;
+  border-left: 4px solid #c0392b;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.status {
+  color: var(--muted);
+  padding: 16px 0;
+}
+
+/* Login and Signup */
+.auth-form {
+  max-width: 420px;
+  margin: 0 auto 64px;
+  padding: 0 16px;
+}
+
+.auth-form .btn {
+  width: 100%;
+}
+
+.auth-note {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.auth-note a {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Admin-only form (add / edit a perfume) */
+.admin-form {
+  background: var(--soft);
+  border-radius: 24px;
+  padding: 32px;
+  margin: 24px 0 48px;
+}
+
+.admin-form h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn.small {
+  padding: 6px 14px;
+  font-size: 0.82rem;
+}
+
+.btn.danger {
+  color: #c0392b;
+  border-color: #c0392b;
+}
+
+.btn.danger:hover {
+  background: #fde8e8;
+}
+
+/* On phones the navigation has more links now (Login, Sign up...), so let it wrap */
+@media (max-width: 760px) {
+  .bar nav { flex-wrap: wrap; overflow-x: visible; }
+}
+
+/* admin-only buttons (Edit / Delete / Add) */
+.admin-bar {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0;
+}

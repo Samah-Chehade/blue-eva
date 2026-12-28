@@ -1,18 +1,20 @@
 import { useEffect, useState } from "react";
+import { sendMessage, getErrorMessage } from "../api";
 
-function Contact({ onAddMessage }) {
+function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState({});
   const [success, setSuccess] = useState("");
+  const [serverError, setServerError] = useState("");
 
   useEffect(() => {
     document.title = "Blue Eva | Contact";
   }, []);
 
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     let validationErrors = {};
@@ -28,20 +30,24 @@ function Contact({ onAddMessage }) {
       setErrors(validationErrors);
       setSuccess("");
     } else {
-      const newMessage = {
-        id: Date.now(),
-        name: name.trim(),
-        email: email.trim(),
-        message: message.trim(),
-      };
+      // Send the message to the backend, which saves it in the database
+      try {
+        await sendMessage({
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+        });
 
-      onAddMessage(newMessage);
-
-      setSuccess("Your message has been sent successfully!");
-      setErrors({});
-      setName("");
-      setEmail("");
-      setMessage("");
+        setSuccess("Your message has been sent successfully!");
+        setServerError("");
+        setErrors({});
+        setName("");
+        setEmail("");
+        setMessage("");
+      } catch (error) {
+        setServerError(getErrorMessage(error, "Could not send your message."));
+        setSuccess("");
+      }
     }
   };
 
@@ -59,12 +65,12 @@ function Contact({ onAddMessage }) {
         <form onSubmit={handleSubmit} noValidate>
           <div className="two">
             <div className="field">
-              <div htmlFor="cn">Name</div>
+              <label htmlFor="cn">Name</label>
               <input id="cn" value={name} onChange={(e) => setName(e.target.value)} />
               {errors.name && <p className="err">{errors.name}</p>}
             </div>
             <div className="field">
-              <div htmlFor="ce">Email</div>
+              <label htmlFor="ce">Email</label>
               <input
                 id="ce"
                 type="email"
@@ -76,7 +82,7 @@ function Contact({ onAddMessage }) {
           </div>
 
           <div className="field">
-            <div htmlFor="cm">Message</div>
+            <label htmlFor="cm">Message</label>
             <textarea
               id="cm"
               value={message}
@@ -87,6 +93,7 @@ function Contact({ onAddMessage }) {
 
           <button className="btn" type="submit">Send message</button>
           {success && <p className="ok">{success}</p>}
+          {serverError && <p className="err">{serverError}</p>}
         </form>
 
         <div className="infobox">
