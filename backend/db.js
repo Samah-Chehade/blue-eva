@@ -8,9 +8,13 @@ const db = mysql.createPool({
     allowPublicKeyRetrieval: true,   // needed for MySQL 8/9 on localhost (caching_sha2_password)
     host: process.env.DB_HOST,
     port: process.env.DB_PORT || 3306,
-    user: process.env.DB_USER,
+    // some hosts (Wasmer) call this variable DB_USERNAME
+    user: process.env.DB_USER || process.env.DB_USERNAME,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
+    // Online MySQL services require an encrypted (TLS) connection on some hosts.
+    // Set DB_SSL=true in the hosting variables; locally leave it empty.
+    ssl: process.env.DB_SSL === 'true' ? { minVersion: 'TLSv1.2', rejectUnauthorized: true } : undefined,
     waitForConnections: true,
     connectionLimit: 10
 });
