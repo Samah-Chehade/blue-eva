@@ -169,12 +169,19 @@ Change this password for any real deployment. Anyone who signs up gets the role 
 
 ## Deployment
 
-> TODO: add the live links here after deploying.
+## Deployment
 
-- **Frontend:** GitHub Pages (or Vercel). Set `base` in `frontend/vite.config.js` and use `HashRouter`
-  for GitHub Pages. Create `frontend/.env` with `VITE_API_URL=https://<your-backend>/api` before building.
-- **Backend + database:** Render or Railway. Set the same variables as in `.env.example`
-  (`DB_*`, `JWT_SECRET`) and set `FRONTEND_URL` to the address of the frontend so CORS allows it.
+| Part | Host | Link |
+|---|---|---|
+| Frontend (React + Vite) | Vercel | https://blue-eva.vercel.app |
+| Backend (Node + Express) and MySQL | Wasmer Edge | https://blue-eva-backend.wasmer.app |
+
+- The frontend is built from the `frontend/` folder (Root Directory on Vercel) with
+  `VITE_API_URL=https://blue-eva-backend.wasmer.app/api`.
+- The backend runs from the root `package.json` (`npm start`). Variables: `DB_HOST`, `DB_PORT`, `DB_NAME`,
+  `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, and `FRONTEND_URL` (allowed CORS origins).
+- The hosted MySQL database uses the same tables and seed data as `database/schema.sql` (run without the `CREATE DATABASE` and `USE` lines).
+- Demo accounts are listed in the section above.
 
 ## Credits
 
